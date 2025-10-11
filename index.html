@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ro‘yxatdan o‘tish sahifasi</title>
+    <style>
+      body {
+        background: linear-gradient(to right, #36d1dc, #5b86e5);
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background-color: white;
+        width: 380px;
+        margin-top: 5px;
+        padding: 5px 40px;
+        border-radius: 15px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        text-align: center;
+        color: #0077cc;
+        margin-bottom: 20px;
+        user-select: none;
+      }
+
+      table {
+        width: 100%;
+      }
+
+      td {
+        padding: 8px 0;
+        user-select: none;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        user-select: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #0077cc;
+        background-color: #f0f8ff;
+        outline: none;
+      }
+
+      button {
+        width: 105%;
+        padding: 10px;
+        background-color: #0077cc;
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        margin-top: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #005fa3;
+      }
+
+      .info {
+        text-align: center;
+        color: #555;
+        font-size: 13px;
+        margin-top: 15px;
+        user-select: none;
+        margin-bottom: 17px;
+      }
+      .info b {
+        text-align: center;
+        color: #005fa3;
+        font-size: 17px;
+        margin-top: 15px;
+        user-select: none;
+        margin-bottom: 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Ro‘yxatdan o‘tish</h2>
+
+      <form autocomplete="off">
+        <table>
+          <tr>
+            <td><label for="foydalanuvchiIsmi">Ism va familiya:</label></td>
+          </tr>
+          <tr>
+            <td>
+              <input
+                type="text"
+                id="foydalanuvchiIsmi"
+                name="foydalanuvchiIsmi"
+                placeholder="Ismingizni kiriting"
+                autocomplete="off"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label for="foydalanuvchiEmail">Email manzil:</label></td>
+          </tr>
+          <tr>
+            <td>
+              <input
+                type="email"
+                id="foydalanuvchiEmail"
+                name="foydalanuvchiEmail"
+                placeholder="Email manzilingizni kiriting"
+                autocomplete="off"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label for="foydalanuvchiParoli">Parol:</label></td>
+          </tr>
+          <tr>
+            <td>
+              <input
+                type="password"
+                id="foydalanuvchiParoli"
+                name="foydalanuvchiParoli"
+                placeholder="Parolingizni kiriting"
+                autocomplete="new-password"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <label for="foydalanuvchiTugilganSanasi">Tug‘ilgan sana:</label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input
+                type="date"
+                id="foydalanuvchiTugilganSanasi"
+                name="foydalanuvchiTugilganSanasi"
+                autocomplete="off"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label for="foydalanuvchiJinsi">Jinsi:</label></td>
+          </tr>
+          <tr>
+            <td>
+              <select
+                id="foydalanuvchiJinsi"
+                name="foydalanuvchiJinsi"
+                autocomplete="off"
+                style="width: 105%"
+              >
+                <option value="Erkak">Erkak</option>
+                <option value="Ayol">Ayol</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+
+        <button type="submit">Yuborish</button>
+      </form>
+
+      <div class="info">
+        <p>Shaxsiy ma’lumotlaringiz maxfiy saqlanadi.</p>
+        <b>Fazliddin Usmonov KIDT_122</b>
+      </div>
+    </div>
+
+
+    <script>
+  const forma = document.querySelector("form");
+
+  forma.addEventListener("submit", function (event) {
+    event.preventDefault(); 
+
+    const ism = document.getElementById("foydalanuvchiIsmi").value;
+    const email = document.getElementById("foydalanuvchiEmail").value;
+    const sana = document.getElementById("foydalanuvchiTugilganSanasi").value;
+    const jinsi = document.getElementById("foydalanuvchiJinsi").value;
+
+    if (ism === "" || email === "" || sana === "") {
+      alert("Iltimos, barcha maydonlarni to‘ldiring!");
+      return;
+    }
+
+    alert(
+      "Ro‘yxatdan o‘tish muvaffaqiyatli!\n\n" +
+      "Ism: " + ism + "\n" +
+      "Email: " + email + "\n" +
+      "Tug‘ilgan sana: " + sana + "\n" +
+      "Jinsi: " + jinsi
+    );
+
+    forma.reset();
+  });
+</script>
+
+  </body>
+</html>
